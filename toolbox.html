@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>กล่องเครื่องมือผ่อนคลาย – SMINDY</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#EAF1FA; --ink:#1F2A44; --soft:#5B6784; --card:#FFFFFF; --accent:#2A9D8F; --help:#B8442F; --line:#CBD7E8; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family:"Prompt","Noto Sans Thai","Leelawadee UI",Tahoma,sans-serif; background:var(--bg); color:var(--ink); line-height:1.7; }
+  a { color:inherit; }
+  :focus-visible { outline:3px solid var(--accent); outline-offset:3px; border-radius:6px; }
+
+  .helpbar { background:var(--ink); color:#fff; padding:10px 16px; display:flex; flex-wrap:wrap; gap:6px 16px; justify-content:space-between; align-items:center; font-size:.95rem; }
+  .helpbar a { color:#fff; font-weight:600; }
+  .logo { font-weight:600; text-decoration:none; }
+
+  main { max-width:720px; margin:0 auto; padding:40px 20px 24px; }
+  .back { display:inline-block; margin-bottom:16px; color:var(--soft); }
+  h1 { font-size:clamp(1.8rem,6vw,2.6rem); line-height:1.3; margin:0 0 8px; font-weight:600; }
+  .lead { color:var(--soft); margin:0 0 32px; }
+
+  .tool { background:var(--card); border:1px solid var(--line); border-radius:24px; padding:28px 20px; margin-bottom:24px; }
+  .tool h2 { margin:0 0 6px; font-size:1.35rem; font-weight:500; }
+  .tool p.d { margin:0 0 20px; color:var(--soft); }
+
+  .btn { font:inherit; font-weight:500; background:var(--accent); color:#fff; border:0; border-radius:999px; padding:10px 28px; cursor:pointer; }
+  .btn:hover { background:#23857A; }
+  .btn.alt { background:none; color:var(--ink); border:1px solid var(--line); }
+
+  .stage { display:flex; flex-direction:column; align-items:center; gap:16px; padding:12px 0 4px; }
+  .ring { width:200px; height:200px; display:flex; align-items:center; justify-content:center; }
+  #orb { width:110px; height:110px; border-radius:50%; background:#BFE6E0; border:3px solid var(--accent); transform:scale(1); }
+  #label { font-size:1.3rem; min-height:2em; text-align:center; }
+  .note { font-size:.88rem; color:var(--soft); text-align:center; margin-top:12px; }
+
+  #gbox { background:#F3F8F7; border-left:5px solid var(--accent); border-radius:16px; padding:16px 18px; min-height:5.5em; }
+  #gnum { font-size:2rem; font-weight:600; color:var(--accent); line-height:1.2; }
+  #gtxt { margin:4px 0 0; }
+  #gtxt a { color:var(--help); font-weight:600; }
+  .row { display:flex; gap:10px; margin-top:16px; flex-wrap:wrap; }
+
+  footer { max-width:720px; margin:0 auto; padding:8px 20px 56px; color:var(--soft); font-size:.9rem; }
+  @media (prefers-reduced-motion: reduce) { #orb { transition:none !important; } }
+</style>
+</head>
+<body>
+
+<div class="helpbar">
+  <a class="logo" href="index.html">SMINDY</a>
+  <span>ต้องการคุยตอนนี้? โทร <a href="tel:1323">1323</a> ฟรี ตลอด 24 ชั่วโมง</span>
+</div>
+
+<main>
+  <a class="back" href="index.html">← กลับหน้าแรก</a>
+  <h1>กล่องเครื่องมือผ่อนคลาย</h1>
+  <p class="lead">สองวิธีง่าย ๆ ที่ช่วยให้ใจสงบลงได้ ลองดูว่าแบบไหนเหมาะกับเธอ</p>
+
+  <section class="tool" aria-labelledby="t1">
+    <h2 id="t1">หายใจช้า ๆ</h2>
+    <p class="d">หายใจเข้า 4 วินาที แล้วหายใจออกช้า ๆ 6 วินาที ทำซ้ำสัก 1 นาที</p>
+    <div class="stage">
+      <div class="ring"><div id="orb"></div></div>
+      <div id="label" role="status" aria-live="polite">กด “เริ่ม” แล้วหายใจตามวงกลม</div>
+      <button class="btn" id="bbtn" type="button">เริ่ม</button>
+    </div>
+    <p class="note">ถ้ารู้สึกเวียนหัว ให้หยุดและหายใจตามปกติ</p>
+  </section>
+
+  <section class="tool" aria-labelledby="t2">
+    <h2 id="t2">เช็กรอบตัว 5-4-3-2-1</h2>
+    <p class="d">เมื่อใจวุ่นวายหรือกังวลมาก การโฟกัสสิ่งรอบตัวช่วยให้เรากลับมาอยู่กับตอนนี้ได้</p>
+    <div id="gbox" aria-live="polite">
+      <div id="gnum">&nbsp;</div>
+      <p id="gtxt">กด “เริ่ม” เพื่อทำไปทีละข้อ</p>
+    </div>
+    <div class="row">
+      <button class="btn" id="gnext" type="button">เริ่ม</button>
+      <button class="btn alt" id="greset" type="button" hidden>เริ่มใหม่</button>
+    </div>
+  </section>
+</main>
+
+<footer>
+  SMINDY ไม่ใช่แพทย์หรือบริการฉุกเฉิน หากอยู่ในอันตรายทันที โทร <a href="tel:1669">1669</a> หรือไปโรงพยาบาลที่ใกล้ที่สุด
+</footer>
+
+<script>
+  // ---- Breathing ----
+  var orb = document.getElementById("orb");
+  var label = document.getElementById("label");
+  var bbtn = document.getElementById("bbtn");
+  var running = false, timer = null;
+
+  function phase(inhale) {
+    var secs = inhale ? 4 : 6;
+    label.textContent = inhale ? "หายใจเข้า…" : "หายใจออกช้า ๆ…";
+    orb.style.transition = "transform " + secs + "s ease-in-out";
+    orb.style.transform = inhale ? "scale(1.7)" : "scale(1)";
+    timer = setTimeout(function () { if (running) phase(!inhale); }, secs * 1000);
+  }
+  function stopBreath() {
+    running = false; clearTimeout(timer);
+    orb.style.transition = "transform .6s ease"; orb.style.transform = "scale(1)";
+    label.textContent = "เก่งมาก กด “เริ่ม” อีกครั้งได้ทุกเมื่อ";
+    bbtn.textContent = "เริ่ม";
+  }
+  bbtn.addEventListener("click", function () {
+    if (running) { stopBreath(); return; }
+    running = true; bbtn.textContent = "หยุด"; phase(true);
+  });
+
+  // ---- Grounding 5-4-3-2-1 ----
+  var steps = [
+    [5, "บอกชื่อ 5 สิ่งที่เธอมองเห็นรอบตัว"],
+    [4, "บอก 4 สิ่งที่เธอสัมผัสได้ เช่น เก้าอี้ที่นั่ง หรือเสื้อที่ใส่"],
+    [3, "ตั้งใจฟัง แล้วบอก 3 เสียงที่ได้ยิน"],
+    [2, "บอก 2 กลิ่นที่ได้กลิ่น หรือกลิ่นที่เธอชอบ"],
+    [1, "บอก 1 รสที่รู้สึกในปาก หรือรสที่เธอชอบ"]
+  ];
+  var i = -1;
+  var gnum = document.getElementById("gnum"), gtxt = document.getElementById("gtxt");
+  var gnext = document.getElementById("gnext"), greset = document.getElementById("greset");
+
+  gnext.addEventListener("click", function () {
+    i++;
+    if (i < steps.length) {
+      gnum.textContent = steps[i][0]; gtxt.textContent = steps[i][1];
+      gnext.textContent = i === steps.length - 1 ? "เสร็จแล้ว" : "ถัดไป";
+      greset.hidden = false;
+    } else {
+      gnum.innerHTML = "&nbsp;";
+      gtxt.innerHTML = "เก่งมาก ลองหายใจเข้าลึก ๆ อีกหนึ่งครั้ง ถ้ายังรู้สึกไม่ไหว ลองคุยกับคนที่ไว้ใจ หรือโทร <a href='tel:1323'>1323</a> ได้ตลอด 24 ชั่วโมง";
+      gnext.hidden = true;
+    }
+  });
+  greset.addEventListener("click", function () {
+    i = -1; gnum.innerHTML = "&nbsp;"; gtxt.textContent = "กด “เริ่ม” เพื่อทำไปทีละข้อ";
+    gnext.textContent = "เริ่ม"; gnext.hidden = false; greset.hidden = true;
+  });
+</script>
+</body>
+</html>
