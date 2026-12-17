@@ -1,5 +1,3 @@
-# SMINDY
-A free, private space for Thai teenagers to check in with their feelings.
 # SMINDY 🌱
 
 **A free, private space for Thai teenagers to check in with their feelings.**
