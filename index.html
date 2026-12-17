@@ -66,6 +66,16 @@
   .privacy button { font: inherit; font-size: .9rem; background: none; border: 1px solid var(--line); border-radius: 999px; padding: 4px 14px; cursor: pointer; color: var(--soft); }
   .privacy button:hover { border-color: var(--ink); color: var(--ink); }
 
+  .weekwrap { margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--line); }
+  .weekwrap h3 { margin: 0 0 12px; font-size: 1.05rem; font-weight: 500; }
+  .week { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; text-align: center; }
+  .day { background: var(--bg); border-radius: 12px; padding: 8px 2px; }
+  .day .n { display: block; font-size: .8rem; color: var(--soft); }
+  .day .e { display: block; font-size: 1.6rem; line-height: 1.4; min-height: 1.4em; color: var(--line); }
+  .day.today { outline: 2px solid var(--accent); }
+  #weeknote { margin: 12px 0 0; font-size: .95rem; color: var(--soft); }
+  #weeknote a { color: var(--help); font-weight: 600; }
+
   footer { max-width: 720px; margin: 0 auto; padding: 24px 20px 56px; color: var(--soft); font-size: .9rem; }
 
   @media (max-width: 420px) { .mood span.t { font-size: .72rem; } .mood span.e { font-size: 1.8rem; } }
@@ -97,7 +107,14 @@
       <span>คำตอบถูกเก็บไว้ในเครื่องของเธอเท่านั้น</span>
       <button id="clear" type="button">ลบข้อมูลของฉัน</button>
     </div>
+    <div class="weekwrap">
+      <h3>7 วันที่ผ่านมา</h3>
+      <div class="week" id="week"></div>
+      <p id="weeknote" aria-live="polite"></p>
+    </div>
   </section>
+
+  <p style="margin-top:28px;font-size:1.05rem;">อยากให้ใจสงบลง? <a href="toolbox.html" style="font-weight:600;color:var(--accent-ink);">ลองกล่องเครื่องมือผ่อนคลาย</a></p>
 </main>
 
 <footer>
@@ -124,19 +141,57 @@
   buttons.forEach(function (b) {
     b.addEventListener("click", function () {
       show(b.dataset.m);
-      try { localStorage.setItem("smindy_mood", JSON.stringify({ m: b.dataset.m, d: new Date().toISOString().slice(0, 10) })); } catch (e) {}
+      saveToday(b.dataset.m);
+      renderWeek();
     });
   });
 
   document.getElementById("clear").addEventListener("click", function () {
-    try { localStorage.removeItem("smindy_mood"); } catch (e) {}
+    try { localStorage.removeItem("smindy_history"); localStorage.removeItem("smindy_mood"); } catch (e) {}
     show(null);
+    renderWeek();
   });
 
-  try {
-    var saved = JSON.parse(localStorage.getItem("smindy_mood"));
-    if (saved && saved.d === new Date().toISOString().slice(0, 10)) show(saved.m);
-  } catch (e) {}
+  var EMO = { great: "😄", good: "🙂", meh: "😐", low: "😟", sad: "😢" };
+  var NAME = { great: "ดีมาก", good: "โอเค", meh: "เฉย ๆ", low: "กังวล", sad: "เศร้า" };
+  var DAYS = ["อา", "จ", "อ", "พ", "พฤ", "ศ", "ส"];
+
+  function ymd(d) {
+    return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  }
+  function loadHist() {
+    try { return JSON.parse(localStorage.getItem("smindy_history")) || {}; } catch (e) { return {}; }
+  }
+  function saveToday(key) {
+    var h = loadHist();
+    h[ymd(new Date())] = key;
+    var keys = Object.keys(h).sort();
+    while (keys.length > 30) { delete h[keys.shift()]; }
+    try { localStorage.setItem("smindy_history", JSON.stringify(h)); } catch (e) {}
+  }
+  function renderWeek() {
+    var h = loadHist(), html = "", count = 0, heavy = 0;
+    for (var n = 6; n >= 0; n--) {
+      var d = new Date(); d.setDate(d.getDate() - n);
+      var m = h[ymd(d)];
+      if (m && EMO[m]) { count++; if (m === "low" || m === "sad") heavy++; }
+      html += '<div class="day' + (n === 0 ? ' today' : '') + '" role="img" aria-label="' + DAYS[d.getDay()] + ': ' + (m && NAME[m] ? NAME[m] : 'ยังไม่ได้เช็ก') + '">' +
+              '<span class="n">' + DAYS[d.getDay()] + '</span><span class="e">' + (m && EMO[m] ? EMO[m] : '·') + '</span></div>';
+    }
+    document.getElementById("week").innerHTML = html;
+    var note = document.getElementById("weeknote");
+    if (count === 0) {
+      note.textContent = "ยังไม่มีข้อมูล เช็กใจวันนี้ แล้วภาพรวมของสัปดาห์จะขึ้นที่นี่";
+    } else if (heavy >= 3) {
+      note.innerHTML = "ช่วงนี้ดูเหมือนเธอรู้สึกหนักมาหลายวัน ลองคุยกับพ่อแม่ ครู หรือคนที่ไว้ใจ หรือโทร <a href='tel:1323'>1323</a> ได้ตลอด 24 ชั่วโมง";
+    } else {
+      note.textContent = "";
+    }
+  }
+
+  var todayMood = loadHist()[ymd(new Date())];
+  if (todayMood) show(todayMood);
+  renderWeek();
 </script>
 </body>
 </html>
