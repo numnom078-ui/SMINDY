@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SMINDY – พื้นที่ปลอดภัยของใจ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #EAF1FA;
+    --ink: #1F2A44;
+    --soft: #5B6784;
+    --card: #FFFFFF;
+    --accent: #2A9D8F;
+    --accent-ink: #0F5E55;
+    --help: #B8442F;
+    --line: #CBD7E8;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: "Prompt", "Noto Sans Thai", "Leelawadee UI", Tahoma, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.7;
+  }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+
+  .helpbar {
+    background: var(--ink);
+    color: #fff;
+    padding: 10px 16px;
+    display: flex; flex-wrap: wrap; gap: 6px 16px;
+    justify-content: space-between; align-items: center;
+    font-size: 0.95rem;
+  }
+  .helpbar a { color: #fff; font-weight: 600; }
+  .logo { font-weight: 600; letter-spacing: .02em; }
+
+  main { max-width: 720px; margin: 0 auto; padding: 48px 20px 24px; }
+  h1 { font-size: clamp(2rem, 7vw, 3.2rem); line-height: 1.25; margin: 0 0 12px; font-weight: 600; }
+  .lead { font-size: 1.1rem; color: var(--soft); margin: 0 0 40px; max-width: 34em; }
+
+  .checkin { background: var(--card); border: 1px solid var(--line); border-radius: 24px; padding: 28px 20px; }
+  .checkin h2 { margin: 0 0 20px; font-size: 1.35rem; font-weight: 500; }
+  .moods { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+  .mood {
+    font: inherit; background: var(--bg); border: 2px solid transparent; border-radius: 16px;
+    padding: 12px 4px; cursor: pointer; color: var(--ink);
+    display: flex; flex-direction: column; align-items: center; gap: 4px;
+    transition: border-color .15s, transform .15s;
+  }
+  .mood span.e { font-size: 2.2rem; line-height: 1.1; }
+  .mood span.t { font-size: .85rem; }
+  .mood:hover { border-color: var(--accent); }
+  .mood[aria-pressed="true"] { border-color: var(--accent); background: #DDF3EF; transform: translateY(-2px); }
+
+  #reply { margin-top: 20px; padding: 16px 18px; border-radius: 16px; background: #F3F8F7; border-left: 5px solid var(--accent); display: none; }
+  #reply.show { display: block; }
+  #reply a { color: var(--help); font-weight: 600; }
+
+  .privacy { margin-top: 16px; font-size: .9rem; color: var(--soft); display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; }
+  .privacy button { font: inherit; font-size: .9rem; background: none; border: 1px solid var(--line); border-radius: 999px; padding: 4px 14px; cursor: pointer; color: var(--soft); }
+  .privacy button:hover { border-color: var(--ink); color: var(--ink); }
+
+  footer { max-width: 720px; margin: 0 auto; padding: 24px 20px 56px; color: var(--soft); font-size: .9rem; }
+
+  @media (max-width: 420px) { .mood span.t { font-size: .72rem; } .mood span.e { font-size: 1.8rem; } }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+</style>
+</head>
+<body>
+
+<div class="helpbar">
+  <span class="logo">SMINDY</span>
+  <span>ต้องการคุยตอนนี้? โทร <a href="tel:1323">1323</a> ฟรี ตลอด 24 ชั่วโมง</span>
+</div>
+
+<main>
+  <h1>เธอไม่ได้อยู่คนเดียวนะ</h1>
+  <p class="lead">SMINDY เป็นพื้นที่เล็ก ๆ สำหรับวัยรุ่นที่อยากเช็กใจตัวเอง ไม่ต้องสมัคร ไม่ต้องบอกชื่อ และใช้ฟรี</p>
+
+  <section class="checkin" aria-labelledby="q">
+    <h2 id="q">วันนี้รู้สึกยังไงบ้าง?</h2>
+    <div class="moods" role="group" aria-labelledby="q">
+      <button class="mood" data-m="great" aria-pressed="false"><span class="e" aria-hidden="true">😄</span><span class="t">ดีมาก</span></button>
+      <button class="mood" data-m="good" aria-pressed="false"><span class="e" aria-hidden="true">🙂</span><span class="t">โอเค</span></button>
+      <button class="mood" data-m="meh" aria-pressed="false"><span class="e" aria-hidden="true">😐</span><span class="t">เฉย ๆ</span></button>
+      <button class="mood" data-m="low" aria-pressed="false"><span class="e" aria-hidden="true">😟</span><span class="t">กังวล</span></button>
+      <button class="mood" data-m="sad" aria-pressed="false"><span class="e" aria-hidden="true">😢</span><span class="t">เศร้า</span></button>
+    </div>
+    <div id="reply" role="status" aria-live="polite"></div>
+    <div class="privacy">
+      <span>คำตอบถูกเก็บไว้ในเครื่องของเธอเท่านั้น</span>
+      <button id="clear" type="button">ลบข้อมูลของฉัน</button>
+    </div>
+  </section>
+</main>
+
+<footer>
+  SMINDY ไม่ใช่แพทย์หรือบริการฉุกเฉิน หากอยู่ในอันตรายทันที โทร <a href="tel:1669">1669</a> หรือไปโรงพยาบาลที่ใกล้ที่สุด
+</footer>
+
+<script>
+  var replies = {
+    great: "ดีใจด้วยนะ! เก็บความรู้สึกดี ๆ นี้ไว้ แล้วลองบอกต่อให้เพื่อนสักคนก็ได้",
+    good: "ดีแล้วที่วันนี้ผ่านไปได้สบาย ๆ",
+    meh: "รู้สึกเฉย ๆ ก็ไม่เป็นไร บางวันก็เป็นแบบนี้ได้",
+    low: "ขอบคุณที่บอกนะ ลองหายใจเข้าลึก ๆ ช้า ๆ สักสามรอบ ถ้าอยากคุยกับใคร โทร <a href='tel:1323'>1323</a> ได้ทุกเวลา",
+    sad: "วันนี้คงหนักสำหรับเธอ ความรู้สึกนี้สำคัญและเธอไม่ต้องรับมือคนเดียว ลองคุยกับพ่อแม่ ครู หรือคนที่ไว้ใจ หรือโทร <a href='tel:1323'>1323</a> ได้ตลอด 24 ชั่วโมง"
+  };
+  var buttons = document.querySelectorAll(".mood");
+  var reply = document.getElementById("reply");
+
+  function show(key) {
+    buttons.forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.m === key ? "true" : "false"); });
+    if (replies[key]) { reply.innerHTML = replies[key]; reply.className = "show"; }
+    else { reply.innerHTML = ""; reply.className = ""; }
+  }
+
+  buttons.forEach(function (b) {
+    b.addEventListener("click", function () {
+      show(b.dataset.m);
+      try { localStorage.setItem("smindy_mood", JSON.stringify({ m: b.dataset.m, d: new Date().toISOString().slice(0, 10) })); } catch (e) {}
+    });
+  });
+
+  document.getElementById("clear").addEventListener("click", function () {
+    try { localStorage.removeItem("smindy_mood"); } catch (e) {}
+    show(null);
+  });
+
+  try {
+    var saved = JSON.parse(localStorage.getItem("smindy_mood"));
+    if (saved && saved.d === new Date().toISOString().slice(0, 10)) show(saved.m);
+  } catch (e) {}
+</script>
+</body>
+</html>
