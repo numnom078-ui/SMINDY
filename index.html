@@ -1,197 +1,202 @@
 <!DOCTYPE html>
 <html lang="th">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SMINDY – พื้นที่ปลอดภัยของใจ</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --bg: #EAF1FA;
-    --ink: #1F2A44;
-    --soft: #5B6784;
-    --card: #FFFFFF;
-    --accent: #2A9D8F;
-    --accent-ink: #0F5E55;
-    --help: #B8442F;
-    --line: #CBD7E8;
-  }
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body {
-    margin: 0;
-    font-family: "Prompt", "Noto Sans Thai", "Leelawadee UI", Tahoma, sans-serif;
-    background: var(--bg);
-    color: var(--ink);
-    line-height: 1.7;
-  }
-  a { color: inherit; }
-  :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
-
-  .helpbar {
-    background: var(--ink);
-    color: #fff;
-    padding: 10px 16px;
-    display: flex; flex-wrap: wrap; gap: 6px 16px;
-    justify-content: space-between; align-items: center;
-    font-size: 0.95rem;
-  }
-  .helpbar a { color: #fff; font-weight: 600; }
-  .logo { font-weight: 600; letter-spacing: .02em; }
-
-  main { max-width: 720px; margin: 0 auto; padding: 48px 20px 24px; }
-  h1 { font-size: clamp(2rem, 7vw, 3.2rem); line-height: 1.25; margin: 0 0 12px; font-weight: 600; }
-  .lead { font-size: 1.1rem; color: var(--soft); margin: 0 0 40px; max-width: 34em; }
-
-  .checkin { background: var(--card); border: 1px solid var(--line); border-radius: 24px; padding: 28px 20px; }
-  .checkin h2 { margin: 0 0 20px; font-size: 1.35rem; font-weight: 500; }
-  .moods { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
-  .mood {
-    font: inherit; background: var(--bg); border: 2px solid transparent; border-radius: 16px;
-    padding: 12px 4px; cursor: pointer; color: var(--ink);
-    display: flex; flex-direction: column; align-items: center; gap: 4px;
-    transition: border-color .15s, transform .15s;
-  }
-  .mood span.e { font-size: 2.2rem; line-height: 1.1; }
-  .mood span.t { font-size: .85rem; }
-  .mood:hover { border-color: var(--accent); }
-  .mood[aria-pressed="true"] { border-color: var(--accent); background: #DDF3EF; transform: translateY(-2px); }
-
-  #reply { margin-top: 20px; padding: 16px 18px; border-radius: 16px; background: #F3F8F7; border-left: 5px solid var(--accent); display: none; }
-  #reply.show { display: block; }
-  #reply a { color: var(--help); font-weight: 600; }
-
-  .privacy { margin-top: 16px; font-size: .9rem; color: var(--soft); display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; }
-  .privacy button { font: inherit; font-size: .9rem; background: none; border: 1px solid var(--line); border-radius: 999px; padding: 4px 14px; cursor: pointer; color: var(--soft); }
-  .privacy button:hover { border-color: var(--ink); color: var(--ink); }
-
-  .weekwrap { margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--line); }
-  .weekwrap h3 { margin: 0 0 12px; font-size: 1.05rem; font-weight: 500; }
-  .week { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; text-align: center; }
-  .day { background: var(--bg); border-radius: 12px; padding: 8px 2px; }
-  .day .n { display: block; font-size: .8rem; color: var(--soft); }
-  .day .e { display: block; font-size: 1.6rem; line-height: 1.4; min-height: 1.4em; color: var(--line); }
-  .day.today { outline: 2px solid var(--accent); }
-  #weeknote { margin: 12px 0 0; font-size: .95rem; color: var(--soft); }
-  #weeknote a { color: var(--help); font-weight: 600; }
-
-  footer { max-width: 720px; margin: 0 auto; padding: 24px 20px 56px; color: var(--soft); font-size: .9rem; }
-
-  @media (max-width: 420px) { .mood span.t { font-size: .72rem; } .mood span.e { font-size: 1.8rem; } }
-  @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>SMINDY – พื้นที่ปลอดภัยของใจ</title>
+  <meta name="description" content="SMINDY เป็นพื้นที่เล็ก ๆ สำหรับวัยรุ่นที่อยากเช็กใจตัวเอง ไม่ต้องสมัคร ไม่ต้องบอกชื่อ และใช้ฟรี">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css">
 </head>
 <body>
+  <header class="topbar">
+    <a class="brand" href="index.html" aria-label="SMINDY หน้าแรก">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.6-9.5-9C.7 8.9 2.7 5 6.4 5c2.2 0 3.7 1.2 4.6 2.6h2C14 6.2 15.5 5 17.7 5c3.7 0 5.7 3.9 3.9 7-2.5 4.4-9.6 9-9.6 9Z" fill="none" stroke="white" stroke-width="1.8" stroke-linejoin="round"/></svg></span>
+      SMINDY
+    </a>
+    <nav class="nav" aria-label="เมนูหลัก">
+      <a href="index.html" aria-current="page">เช็กใจ</a>
+      <a href="dashboard.html">ประวัติ</a>
+      <a href="toolbox.html">เครื่องมือ</a>
+      <a href="help.html">ขอความช่วยเหลือ</a>
+    </nav>
+    <span class="hotline">ต้องการคุยตอนนี้? โทร <a href="tel:1323">1323</a> ฟรี 24 ชม.</span>
+  </header>
 
-<div class="helpbar">
-  <span class="logo">SMINDY</span>
-  <span>ต้องการคุยตอนนี้? โทร <a href="tel:1323">1323</a> ฟรี ตลอด 24 ชั่วโมง</span>
-</div>
+  <main class="shell">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">Private mood check-in</p>
+        <h1>เธอไม่ได้อยู่คนเดียวนะ</h1>
+        <p class="lead">SMINDY เป็นพื้นที่เล็ก ๆ สำหรับวัยรุ่นที่อยากเช็กใจตัวเอง บันทึกสั้น ๆ ดูภาพรวมอารมณ์ และหาเครื่องมือผ่อนคลาย โดยไม่ต้องสมัครหรือบอกชื่อ</p>
+      </div>
+      <div class="actions">
+        <a class="button" href="dashboard.html">ดูประวัติอารมณ์</a>
+        <a class="button secondary" href="toolbox.html">เปิดกล่องเครื่องมือ</a>
+      </div>
+    </section>
 
-<main>
-  <h1>เธอไม่ได้อยู่คนเดียวนะ</h1>
-  <p class="lead">SMINDY เป็นพื้นที่เล็ก ๆ สำหรับวัยรุ่นที่อยากเช็กใจตัวเอง ไม่ต้องสมัคร ไม่ต้องบอกชื่อ และใช้ฟรี</p>
+    <section class="layout" aria-label="เช็กอินอารมณ์วันนี้">
+      <aside class="sidebar">
+        <div class="panel">
+          <p class="eyebrow">Today</p>
+          <h2>สรุปล่าสุด</h2>
+          <p id="lastSummary" class="muted">ยังไม่มีข้อมูลวันนี้ เลือกอารมณ์ด้านขวาเพื่อเริ่มบันทึกแบบส่วนตัว</p>
+        </div>
+        <div class="panel">
+          <p class="eyebrow">Privacy</p>
+          <h2>เก็บในเครื่องนี้เท่านั้น</h2>
+          <p class="muted small">ไม่มีบัญชี ไม่มีการส่งข้อมูลออกจากเบราว์เซอร์ และสามารถลบหรือนำออกไปเก็บเองได้ทุกเมื่อ</p>
+          <div class="inline-actions">
+            <button class="chip" id="exportBtn" type="button">สำรองข้อมูล</button>
+            <button class="chip" id="clearBtn" type="button">ลบข้อมูลของฉัน</button>
+          </div>
+        </div>
+      </aside>
 
-  <section class="checkin" aria-labelledby="q">
-    <h2 id="q">วันนี้รู้สึกยังไงบ้าง?</h2>
-    <div class="moods" role="group" aria-labelledby="q">
-      <button class="mood" data-m="great" aria-pressed="false"><span class="e" aria-hidden="true">😄</span><span class="t">ดีมาก</span></button>
-      <button class="mood" data-m="good" aria-pressed="false"><span class="e" aria-hidden="true">🙂</span><span class="t">โอเค</span></button>
-      <button class="mood" data-m="meh" aria-pressed="false"><span class="e" aria-hidden="true">😐</span><span class="t">เฉย ๆ</span></button>
-      <button class="mood" data-m="low" aria-pressed="false"><span class="e" aria-hidden="true">😟</span><span class="t">กังวล</span></button>
-      <button class="mood" data-m="sad" aria-pressed="false"><span class="e" aria-hidden="true">😢</span><span class="t">เศร้า</span></button>
-    </div>
-    <div id="reply" role="status" aria-live="polite"></div>
-    <div class="privacy">
-      <span>คำตอบถูกเก็บไว้ในเครื่องของเธอเท่านั้น</span>
-      <button id="clear" type="button">ลบข้อมูลของฉัน</button>
-    </div>
-    <div class="weekwrap">
-      <h3>7 วันที่ผ่านมา</h3>
-      <div class="week" id="week"></div>
-      <p id="weeknote" aria-live="polite"></p>
-    </div>
-  </section>
+      <div class="content">
+        <section class="checkin" style="padding:24px" aria-labelledby="checkinTitle">
+          <p class="eyebrow">Check in</p>
+          <h2 id="checkinTitle" style="margin:0 0 6px;font-size:clamp(1.6rem,4vw,2.4rem);letter-spacing:-.03em">วันนี้รู้สึกยังไงบ้าง?</h2>
+          <p class="muted" style="margin-top:0">เลือกคำที่ใกล้กับความรู้สึกที่สุด จะไม่มีคำตอบที่ผิด</p>
 
-  <p style="margin-top:28px;font-size:1.05rem;">อยากให้ใจสงบลง? <a href="toolbox.html" style="font-weight:600;color:var(--accent-ink);">ลองกล่องเครื่องมือผ่อนคลาย</a></p>
-</main>
+          <div class="mood-grid" id="moodGrid" role="group" aria-labelledby="checkinTitle"></div>
 
-<footer>
-  SMINDY ไม่ใช่แพทย์หรือบริการฉุกเฉิน หากอยู่ในอันตรายทันที โทร <a href="tel:1669">1669</a> หรือไปโรงพยาบาลที่ใกล้ที่สุด
-</footer>
+          <label class="field" for="note">
+            <span class="small"><strong>โน้ตสั้น ๆ</strong> <span class="muted">(ไม่บังคับ)</span></span>
+            <textarea id="note" maxlength="300" placeholder="เขียนอะไรก็ได้ เช่น วันนี้มีอะไรทำให้รู้สึกแบบนี้"></textarea>
+          </label>
 
-<script>
-  var replies = {
-    great: "ดีใจด้วยนะ! เก็บความรู้สึกดี ๆ นี้ไว้ แล้วลองบอกต่อให้เพื่อนสักคนก็ได้",
-    good: "ดีแล้วที่วันนี้ผ่านไปได้สบาย ๆ",
-    meh: "รู้สึกเฉย ๆ ก็ไม่เป็นไร บางวันก็เป็นแบบนี้ได้",
-    low: "ขอบคุณที่บอกนะ ลองหายใจเข้าลึก ๆ ช้า ๆ สักสามรอบ ถ้าอยากคุยกับใคร โทร <a href='tel:1323'>1323</a> ได้ทุกเวลา",
-    sad: "วันนี้คงหนักสำหรับเธอ ความรู้สึกนี้สำคัญและเธอไม่ต้องรับมือคนเดียว ลองคุยกับพ่อแม่ ครู หรือคนที่ไว้ใจ หรือโทร <a href='tel:1323'>1323</a> ได้ตลอด 24 ชั่วโมง"
-  };
-  var buttons = document.querySelectorAll(".mood");
-  var reply = document.getElementById("reply");
+          <div id="reply" role="status" aria-live="polite" style="margin-top:16px;padding:16px 18px;border-radius:18px;background:var(--mint-soft);border:1px solid var(--line);display:none"></div>
 
-  function show(key) {
-    buttons.forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.m === key ? "true" : "false"); });
-    if (replies[key]) { reply.innerHTML = replies[key]; reply.className = "show"; }
-    else { reply.innerHTML = ""; reply.className = ""; }
-  }
+          <div class="inline-actions" style="margin-top:16px">
+            <button class="button" id="saveBtn" type="button">บันทึกวันนี้</button>
+            <a class="button secondary" href="dashboard.html">ดูแดชบอร์ด</a>
+          </div>
+        </section>
 
-  buttons.forEach(function (b) {
-    b.addEventListener("click", function () {
-      show(b.dataset.m);
-      saveToday(b.dataset.m);
-      renderWeek();
-    });
-  });
+        <section class="chart-card" aria-labelledby="weekTitle">
+          <div class="chart-head">
+            <div>
+              <p class="eyebrow">7 days</p>
+              <h2 id="weekTitle" style="margin:0">7 วันที่ผ่านมา</h2>
+            </div>
+            <a class="chip" href="dashboard.html">เปิดประวัติเต็ม</a>
+          </div>
+          <div class="week-strip" id="weekStrip" aria-live="polite"></div>
+          <p id="weekNote" class="muted small" style="margin:14px 0 0" aria-live="polite"></p>
+        </section>
 
-  document.getElementById("clear").addEventListener("click", function () {
-    try { localStorage.removeItem("smindy_history"); localStorage.removeItem("smindy_mood"); } catch (e) {}
-    show(null);
-    renderWeek();
-  });
+        <div class="helpbar-simple">
+          <span>ถ้าอยู่ในอันตรายทันที โทร <a href="tel:1669">1669</a> หรือไปโรงพยาบาลที่ใกล้ที่สุด</span>
+          <span>อยากคุย? โทร <a href="tel:1323">1323</a> ฟรีตลอด 24 ชั่วโมง</span>
+        </div>
+      </div>
+    </section>
+  </main>
 
-  var EMO = { great: "😄", good: "🙂", meh: "😐", low: "😟", sad: "😢" };
-  var NAME = { great: "ดีมาก", good: "โอเค", meh: "เฉย ๆ", low: "กังวล", sad: "เศร้า" };
-  var DAYS = ["อา", "จ", "อ", "พ", "พฤ", "ศ", "ส"];
+  <footer>
+    SMINDY ไม่ใช่แพทย์หรือบริการฉุกเฉิน ข้อมูลทั้งหมดถูกเก็บไว้ในเบราว์เซอร์ของผู้ใช้เท่านั้น
+  </footer>
 
-  function ymd(d) {
-    return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
-  }
-  function loadHist() {
-    try { return JSON.parse(localStorage.getItem("smindy_history")) || {}; } catch (e) { return {}; }
-  }
-  function saveToday(key) {
-    var h = loadHist();
-    h[ymd(new Date())] = key;
-    var keys = Object.keys(h).sort();
-    while (keys.length > 30) { delete h[keys.shift()]; }
-    try { localStorage.setItem("smindy_history", JSON.stringify(h)); } catch (e) {}
-  }
-  function renderWeek() {
-    var h = loadHist(), html = "", count = 0, heavy = 0;
-    for (var n = 6; n >= 0; n--) {
-      var d = new Date(); d.setDate(d.getDate() - n);
-      var m = h[ymd(d)];
-      if (m && EMO[m]) { count++; if (m === "low" || m === "sad") heavy++; }
-      html += '<div class="day' + (n === 0 ? ' today' : '') + '" role="img" aria-label="' + DAYS[d.getDay()] + ': ' + (m && NAME[m] ? NAME[m] : 'ยังไม่ได้เช็ก') + '">' +
-              '<span class="n">' + DAYS[d.getDay()] + '</span><span class="e">' + (m && EMO[m] ? EMO[m] : '·') + '</span></div>';
-    }
-    document.getElementById("week").innerHTML = html;
-    var note = document.getElementById("weeknote");
-    if (count === 0) {
-      note.textContent = "ยังไม่มีข้อมูล เช็กใจวันนี้ แล้วภาพรวมของสัปดาห์จะขึ้นที่นี่";
-    } else if (heavy >= 3) {
-      note.innerHTML = "ช่วงนี้ดูเหมือนเธอรู้สึกหนักมาหลายวัน ลองคุยกับพ่อแม่ ครู หรือคนที่ไว้ใจ หรือโทร <a href='tel:1323'>1323</a> ได้ตลอด 24 ชั่วโมง";
-    } else {
-      note.textContent = "";
-    }
-  }
+  <script src="assets/smindi.js"></script>
+  <script>
+    (function () {
+      var replies = {
+        great: "ดีใจด้วยนะ! เก็บความรู้สึกดี ๆ นี้ไว้ แล้วลองบอกต่อให้เพื่อนสักคนก็ได้",
+        good: "ดีแล้วที่วันนี้ผ่านไปได้สบาย ๆ ลองจดสิ่งเล็ก ๆ ที่ทำให้ยิ้มได้วันนี้สักหนึ่งข้อ",
+        meh: "รู้สึกเฉย ๆ ก็ไม่เป็นไร บางวันก็เป็นแบบนี้ได้ ลองดูว่าร่างกายพักผ่อนพอไหม",
+        low: "ขอบคุณที่บอกนะ ลองหายใจเข้าลึก ๆ ช้า ๆ สักสามรอบ ถ้าอยากคุยกับใคร โทร <a href='tel:1323'>1323</a> ได้ทุกเวลา",
+        sad: "วันนี้คงหนักสำหรับเธอ ความรู้สึกนี้สำคัญและเธอไม่ต้องรับมือคนเดียว ลองคุยกับพ่อแม่ ครู หรือคนที่ไว้ใจ หรือโทร <a href='tel:1323'>1323</a> ได้ตลอด 24 ชั่วโมง"
+      };
+      var selected = null;
+      var moodGrid = document.getElementById("moodGrid");
+      var reply = document.getElementById("reply");
+      var note = document.getElementById("note");
+      var lastSummary = document.getElementById("lastSummary");
+      var weekNote = document.getElementById("weekNote");
 
-  var todayMood = loadHist()[ymd(new Date())];
-  if (todayMood) show(todayMood);
-  renderWeek();
-</script>
+      function buttonHTML(key) {
+        var mood = SMINDY.MOODS[key];
+        return '<button class="mood-button" type="button" data-mood="' + key + '" aria-pressed="false">' + SMINDY.svgFace(key) + '<span>' + mood.label + '</span></button>';
+      }
+      function renderButtons() {
+        moodGrid.innerHTML = SMINDY.ORDER.slice().reverse().map(buttonHTML).join("");
+        moodGrid.querySelectorAll("button").forEach(function (btn) {
+          btn.addEventListener("click", function () { select(btn.dataset.mood, false); });
+        });
+      }
+      function select(key, showReply) {
+        selected = key;
+        moodGrid.querySelectorAll("button").forEach(function (btn) {
+          btn.setAttribute("aria-pressed", btn.dataset.mood === key ? "true" : "false");
+        });
+        if (showReply !== false) showMessage(key);
+      }
+      function showMessage(key) {
+        if (replies[key]) { reply.innerHTML = replies[key]; reply.style.display = "block"; }
+        else { reply.innerHTML = ""; reply.style.display = "none"; }
+      }
+      function save() {
+        if (!selected) { SMINDY.toast("เลือกอารมณ์ก่อนนะ"); return; }
+        SMINDY.saveToday(selected, note.value.trim());
+        showMessage(selected);
+        renderWeek();
+        renderLast();
+        SMINDY.toast("บันทึกเรียบร้อยแล้ว");
+      }
+      function renderLast() {
+        var entries = SMINDY.getEntries();
+        var today = SMINDY.ymd(new Date());
+        var todayEntry = entries.filter(function (e) { return e.date === today; }).pop();
+        if (!todayEntry) {
+          var yesterday = new Date(); yesterday.setDate(yesterday.getDate() - 1);
+          var y = SMINDY.ymd(yesterday);
+          var yEntry = entries.filter(function (e) { return e.date === y; }).pop();
+          lastSummary.innerHTML = yEntry ? "วันนี้ยังไม่ได้บันทึก เมื่อวานรู้สึก<strong>" + SMINDY.MOODS[yEntry.mood].label + "</strong>" : "ยังไม่มีข้อมูลวันนี้ เลือกอารมณ์เพื่อเริ่มบันทึกแบบส่วนตัว";
+          return;
+        }
+        var mood = SMINDY.MOODS[todayEntry.mood];
+        lastSummary.innerHTML = "วันนี้บันทึกว่ารู้สึก<strong>" + mood.label + "</strong>แล้ว" + (todayEntry.note ? "<br><span class=\"muted small\">โน้ต: " + escapeHTML(todayEntry.note) + "</span>" : "");
+      }
+      function renderWeek() {
+        var entries = SMINDY.entriesByDate(SMINDY.getEntries());
+        var html = "";
+        var count = 0, heavy = 0;
+        SMINDY.lastNDays(7).forEach(function (date, idx) {
+          var e = entries[date];
+          var d = new Date(date + "T00:00:00");
+          if (e) { count++; if (e.mood === "low" || e.mood === "sad") heavy++; }
+          html += '<div class="day-pill' + (idx === 6 ? ' today' : '') + '" role="img" aria-label="' + SMINDY.DAYS[d.getDay()] + ': ' + (e ? SMINDY.MOODS[e.mood].label : 'ยังไม่ได้เช็ก') + '">' +
+            '<span class="label">' + SMINDY.DAYS[d.getDay()] + '</span>' +
+            '<span class="face">' + (e ? SMINDY.svgFace(e.mood) : '<svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="16" fill="#F4F7FB" stroke="#CBD7E8" stroke-width="2"/><path d="M12 18h12" stroke="#8B98AD" stroke-width="2" stroke-linecap="round"/></svg>') + '</span>' +
+            '<span class="state">' + (e ? SMINDY.MOODS[e.mood].label : 'ยังไม่ได้เช็ก') + '</span></div>';
+        });
+        document.getElementById("weekStrip").innerHTML = html;
+        if (!count) weekNote.textContent = "ยังไม่มีข้อมูล เช็กใจวันนี้ แล้วภาพรวมของสัปดาห์จะขึ้นที่นี่";
+        else if (heavy >= 3) weekNote.innerHTML = "ช่วงนี้ดูเหมือนเธอรู้สึกหนักมาหลายวัน ลองคุยกับพ่อแม่ ครู หรือคนที่ไว้ใจ หรือโทร <a href='tel:1323'>1323</a> ได้ตลอด 24 ชั่วโมง";
+        else weekNote.textContent = "";
+      }
+      function escapeHTML(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+
+      document.getElementById("saveBtn").addEventListener("click", save);
+      document.getElementById("exportBtn").addEventListener("click", function () {
+        SMINDY.download("smindy-backup.json", JSON.stringify({ exportedAt: new Date().toISOString(), entries: SMINDY.getEntries() }, null, 2));
+        SMINDY.toast("สร้างไฟล์สำรองแล้ว");
+      });
+      document.getElementById("clearBtn").addEventListener("click", function () {
+        if (!confirm("ลบข้อมูลทั้งหมดในเครื่องนี้?")) return;
+        SMINDY.clearAll();
+        selected = null; note.value = ""; reply.style.display = "none";
+        renderButtons(); renderWeek(); renderLast();
+        SMINDY.toast("ลบข้อมูลเรียบร้อยแล้ว");
+      });
+
+      renderButtons(); renderWeek(); renderLast();
+      var existing = SMINDY.entriesByDate(SMINDY.getEntries())[SMINDY.ymd(new Date())];
+      if (existing) { select(existing.mood, true); note.value = existing.note || ""; }
+    })();
+  </script>
 </body>
 </html>
