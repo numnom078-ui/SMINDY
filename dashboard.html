@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>ประวัติอารมณ์ – SMINDY</title>
+  <meta name="description" content="แดชบอร์ดประวัติอารมณ์ส่วนตัวของ SMINDY เก็บข้อมูลในเครื่องผู้ใช้เท่านั้น">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html" aria-label="SMINDY หน้าแรก">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.6-9.5-9C.7 8.9 2.7 5 6.4 5c2.2 0 3.7 1.2 4.6 2.6h2C14 6.2 15.5 5 17.7 5c3.7 0 5.7 3.9 3.9 7-2.5 4.4-9.6 9-9.6 9Z" fill="none" stroke="white" stroke-width="1.8" stroke-linejoin="round"/></svg></span>
+      SMINDY
+    </a>
+    <nav class="nav" aria-label="เมนูหลัก">
+      <a href="index.html">เช็กใจ</a>
+      <a href="dashboard.html" aria-current="page">ประวัติ</a>
+      <a href="toolbox.html">เครื่องมือ</a>
+      <a href="help.html">ขอความช่วยเหลือ</a>
+    </nav>
+    <span class="hotline">ต้องการคุยตอนนี้? โทร <a href="tel:1323">1323</a> ฟรี 24 ชม.</span>
+  </header>
+
+  <main class="shell">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">Mood history</p>
+        <h1>ประวัติอารมณ์ของเธอ</h1>
+        <p class="lead">ดูภาพรวม 30 วันล่าสุด จุดที่ใจหนักขึ้น และช่วงที่ควรขอคนใกล้ตัวช่วย ข้อมูลอยู่ในเครื่องนี้เท่านั้น</p>
+      </div>
+      <div class="actions">
+        <a class="button" href="index.html">เช็กใจวันนี้</a>
+        <button class="button secondary" id="exportBtn" type="button">สำรองข้อมูล</button>
+      </div>
+    </section>
+
+    <section class="layout">
+      <aside class="sidebar">
+        <div class="panel">
+          <p class="eyebrow">Controls</p>
+          <h2>ช่วงเวลา</h2>
+          <div class="inline-actions" role="group" aria-label="เลือกช่วงเวลา">
+            <button class="chip range-chip" type="button" data-range="7" aria-pressed="false">7 วัน</button>
+            <button class="chip range-chip" type="button" data-range="30" aria-pressed="true">30 วัน</button>
+            <button class="chip range-chip" type="button" data-range="90" aria-pressed="false">90 วัน</button>
+          </div>
+          <div class="field">
+            <label class="small" for="moodFilter"><strong>กรองอารมณ์</strong></label>
+            <select id="moodFilter">
+              <option value="all">ทั้งหมด</option>
+              <option value="great">ดีมาก</option>
+              <option value="good">โอเค</option>
+              <option value="meh">เฉย ๆ</option>
+              <option value="low">กังวล</option>
+              <option value="sad">เศร้า</option>
+            </select>
+          </div>
+          <div class="field">
+            <label class="small" for="importFile"><strong>นำเข้าข้อมูลสำรอง</strong></label>
+            <input id="importFile" type="file" accept="application/json,.json">
+          </div>
+          <div class="inline-actions">
+            <button class="chip" id="importBtn" type="button">นำเข้า</button>
+            <button class="chip" id="clearBtn" type="button">ลบทั้งหมด</button>
+          </div>
+          <p class="tiny muted" style="margin-bottom:0">ไฟล์สำรองเป็น JSON ธรรมดา ไม่มีการอัปโหลดไปที่ใด</p>
+        </div>
+
+        <div class="panel">
+          <p class="eyebrow">Insight</p>
+          <h2>ข้อควรสังเกต</h2>
+          <p id="insight" class="muted small" aria-live="polite"></p>
+        </div>
+      </aside>
+
+      <div class="content">
+        <section class="stat-grid" aria-label="สถิติสรุป">
+          <div class="stat-card"><strong id="statCount">0</strong><span>วันที่บันทึก</span></div>
+          <div class="stat-card"><strong id="statStreak">0</strong><span>วันต่อเนื่อง</span></div>
+          <div class="stat-card"><strong id="statAvg">–</strong><span>คะแนนเฉลี่ย</span></div>
+          <div class="stat-card"><strong id="statHeavy">0</strong><span>วันที่รู้สึกหนัก</span></div>
+        </section>
+
+        <section class="chart-card" aria-labelledby="trendTitle">
+          <div class="chart-head">
+            <div>
+              <p class="eyebrow">Trend</p>
+              <h2 id="trendTitle">กราฟอารมณ์</h2>
+            </div>
+            <div class="legend" aria-label="ระดับอารมณ์">
+              <span><i class="dot" style="background:#C9574A"></i>เศร้า</span>
+              <span><i class="dot" style="background:#E9A23B"></i>กังวล</span>
+              <span><i class="dot" style="background:#8B98AD"></i>เฉย ๆ</span>
+              <span><i class="dot" style="background:#2A9D8F"></i>โอเค</span>
+              <span><i class="dot" style="background:#18A77B"></i>ดีมาก</span>
+            </div>
+          </div>
+          <div class="chart-wrap" id="chartWrap"></div>
+        </section>
+
+        <section class="chart-card" aria-labelledby="distTitle">
+          <div class="chart-head">
+            <div>
+              <p class="eyebrow">Balance</p>
+              <h2 id="distTitle">สัดส่วนอารมณ์</h2>
+            </div>
+          </div>
+          <div id="distribution" style="display:grid;gap:12px"></div>
+        </section>
+
+        <section class="chart-card" aria-labelledby="entriesTitle">
+          <div class="chart-head">
+            <div>
+              <p class="eyebrow">Notes</p>
+              <h2 id="entriesTitle">บันทึกล่าสุด</h2>
+            </div>
+          </div>
+          <div id="recentEntries" style="display:grid;gap:10px"></div>
+        </section>
+
+        <div class="helpbar-simple">
+          <span>ถ้าอารมณ์หนักต่อเนื่องหลายวัน ลองคุยกับคนที่ไว้ใจหรือโทร <a href="tel:1323">1323</a></span>
+          <a href="help.html">ดูช่องทางช่วยเหลือ</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    แดชบอร์ดนี้แสดงเฉพาะข้อมูลในเบราว์เซอร์นี้เครื่องนี้ การล้างข้อมูลเบราว์เซอร์อาจทำให้ประวัติหายได้
+  </footer>
+
+  <script src="assets/smindi.js"></script>
+  <script>
+    (function () {
+      var range = 30;
+      var moodFilter = "all";
+      var entries = [];
+
+      function esc(s) { return String(s || "").replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+      function filtered() {
+        var start = SMINDY.lastNDays(range)[0];
+        return entries.filter(function (e) { return e.date >= start && (moodFilter === "all" || e.mood === moodFilter); });
+      }
+      function renderStats(list) {
+        var stats = SMINDY.scoreStats(list);
+        document.getElementById("statCount").textContent = stats.count;
+        document.getElementById("statStreak").textContent = stats.streak;
+        document.getElementById("statAvg").textContent = stats.count ? stats.avg.toFixed(1) : "–";
+        document.getElementById("statHeavy").textContent = stats.heavy;
+        var insight = document.getElementById("insight");
+        if (!stats.count) insight.textContent = "ยังไม่มีข้อมูลในช่วงนี้ ลองกลับไปเช็กใจวันนี้ก่อน";
+        else if (stats.heavy >= 4) insight.innerHTML = "ช่วงนี้มีหลายวันที่รู้สึกกังวลหรือเศร้า ไม่ต้องแก้คนเดียวนะ ลองบอกคนใกล้ตัวหรือโทร <a href='tel:1323'>1323</a>";
+        else if (stats.avg >= 4) insight.textContent = "ภาพรวมช่วงนี้ค่อนข้างดี เก็บวิธีที่ทำให้รู้สึกดีไว้ใช้ในวันหนัก ๆ";
+        else if (stats.avg >= 3) insight.textContent = "อารมณ์ช่วงนี้เคลื่อนอยู่ระดับกลาง การนอนพักและเช็กใจสั้น ๆ อาจช่วยให้เห็นรูปแบบชัดขึ้น";
+        else insight.textContent = "ช่วงนี้ดูหนักกว่าปกติ ถ้าสะดวก ลองเขียนโน้ตสั้น ๆ เพิ่มว่าอะไรทำให้รู้สึกแบบนั้น";
+      }
+      function renderChart(list) {
+        var wrap = document.getElementById("chartWrap");
+        if (!list.length) {
+          wrap.innerHTML = '<div class="panel" style="box-shadow:none"><p class="muted" style="margin:0">ยังไม่มีข้อมูลสำหรับช่วงเวลานี้</p></div>';
+          return;
+        }
+        var width = Math.max(680, list.length * 28);
+        var height = 280;
+        var pad = 34;
+        var step = (width - pad * 2) / Math.max(1, list.length - 1);
+        var y = function (score) { return height - pad - ((score - 1) / 4) * (height - pad * 2); };
+        var path = list.map(function (e, i) { return (i ? "L" : "M") + (pad + i * step).toFixed(1) + " " + y(SMINDY.MOODS[e.mood].score).toFixed(1); }).join(" ");
+        var area = path + " L " + (pad + (list.length - 1) * step) + " " + (height - pad) + " L " + pad + " " + (height - pad) + " Z";
+        var dots = list.map(function (e, i) {
+          var x = pad + i * step, yy = y(SMINDY.MOODS[e.mood].score), m = SMINDY.MOODS[e.mood];
+          return '<g tabindex="0" role="img" aria-label="' + SMINDY.pretty(e.date) + ': ' + m.label + '"><circle cx="' + x + '" cy="' + yy + '" r="7" fill="' + m.color + '" stroke="white" stroke-width="2"><title>' + SMINDY.pretty(e.date) + ': ' + m.label + (e.note ? ' – ' + esc(e.note) : '') + '</title></circle></g>';
+        }).join("");
+        var labels = list.map(function (e, i) {
+          if (list.length > 14 && i % Math.ceil(list.length / 10) !== 0 && i !== list.length - 1) return "";
+          return '<text x="' + (pad + i * step) + '" y="' + (height - 8) + '" text-anchor="middle" font-size="11" fill="#5B6784">' + SMINDY.pretty(e.date) + '</text>';
+        }).join("");
+        var grid = [1, 2, 3, 4, 5].map(function (score) {
+          var yy = y(score), label = SMINDY.MOODS[SMINDY.ORDER[score - 1]].label;
+          return '<line x1="' + pad + '" x2="' + (width - pad) + '" y1="' + yy + '" y2="' + yy + '" stroke="#DDE5F0" stroke-dasharray="4 6"/><text x="6" y="' + (yy + 4) + '" font-size="11" fill="#5B6784">' + label + '</text>';
+        }).join("");
+        wrap.innerHTML = '<svg viewBox="0 0 ' + width + ' ' + height + '" width="100%" height="280" role="img" aria-label="กราฟแนวโน้มอารมณ์">' +
+          '<defs><linearGradient id="moodArea" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#0064E6" stop-opacity=".22"/><stop offset="1" stop-color="#18A77B" stop-opacity=".02"/></linearGradient></defs>' +
+          '<rect x="0" y="0" width="' + width + '" height="' + height + '" rx="18" fill="#FBFDFF"/>' + grid +
+          '<path d="' + area + '" fill="url(#moodArea)"/><path d="' + path + '" fill="none" stroke="#0064E6" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>' + dots + labels + '</svg>';
+      }
+      function renderDistribution(list) {
+        var box = document.getElementById("distribution");
+        var counts = { great: 0, good: 0, meh: 0, low: 0, sad: 0 };
+        list.forEach(function (e) { counts[e.mood]++; });
+        var max = Math.max(1, list.length);
+        box.innerHTML = SMINDY.ORDER.slice().reverse().map(function (key) {
+          var pct = Math.round(counts[key] / max * 100);
+          var mood = SMINDY.MOODS[key];
+          return '<div><div style="display:flex;justify-content:space-between;gap:10px;margin-bottom:4px"><span>' + mood.label + '</span><strong>' + pct + '%</strong></div><div class="progress" aria-hidden="true"><span style="width:' + pct + '%;background:' + mood.color + '"></span></div></div>';
+        }).join("");
+      }
+      function renderRecent(list) {
+        var box = document.getElementById("recentEntries");
+        var latest = list.slice(-6).reverse();
+        if (!latest.length) { box.innerHTML = '<p class="muted" style="margin:0">ยังไม่มีบันทึก</p>'; return; }
+        box.innerHTML = latest.map(function (e) {
+          var m = SMINDY.MOODS[e.mood];
+          return '<article class="step-item"><div style="width:36px;height:36px">' + SMINDY.svgFace(e.mood) + '</div><div><strong>' + SMINDY.pretty(e.date) + ' · ' + m.label + '</strong>' + (e.note ? '<p class="muted small" style="margin:4px 0 0">' + esc(e.note) + '</p>' : '<p class="muted small" style="margin:4px 0 0">ไม่มีโน้ต</p>') + '</div></article>';
+        }).join("");
+      }
+      function render() {
+        entries = SMINDY.getEntries();
+        var list = filtered();
+        renderStats(list); renderChart(list); renderDistribution(list); renderRecent(list);
+      }
+      document.querySelectorAll(".range-chip").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          range = Number(btn.dataset.range);
+          document.querySelectorAll(".range-chip").forEach(function (b) { b.setAttribute("aria-pressed", b === btn ? "true" : "false"); });
+          render();
+        });
+      });
+      document.getElementById("moodFilter").addEventListener("change", function (e) { moodFilter = e.target.value; render(); });
+      document.getElementById("exportBtn").addEventListener("click", function () {
+        SMINDY.download("smindy-backup.json", JSON.stringify({ exportedAt: new Date().toISOString(), entries: entries }, null, 2));
+        SMINDY.toast("สร้างไฟล์สำรองแล้ว");
+      });
+      document.getElementById("clearBtn").addEventListener("click", function () {
+        if (!confirm("ลบประวัติทั้งหมดในเครื่องนี้?")) return;
+        SMINDY.clearAll(); entries = []; render(); SMINDY.toast("ลบข้อมูลเรียบร้อยแล้ว");
+      });
+      document.getElementById("importBtn").addEventListener("click", function () {
+        var file = document.getElementById("importFile").files[0];
+        if (!file) { SMINDY.toast("เลือกไฟล์ JSON ก่อนนะ"); return; }
+        var reader = new FileReader();
+        reader.onload = function () {
+          try {
+            var data = JSON.parse(reader.result);
+            var incoming = Array.isArray(data) ? data : data.entries;
+            if (!Array.isArray(incoming)) throw new Error("bad file");
+            var existing = JSON.parse(localStorage.getItem("smindy_entries") || "[]");
+            if (!Array.isArray(existing)) existing = [];
+            var map = {};
+            existing.concat(incoming).forEach(function (e) { if (e && SMINDY.MOODS[e.mood] && e.date) map[e.date + "|" + String(e.createdAt || "")] = e; });
+            var merged = Object.keys(map).map(function (k) { return map[k]; }).sort(function (a, b) { return String(a.createdAt).localeCompare(String(b.createdAt)); }).slice(-180);
+            localStorage.setItem("smindy_entries", JSON.stringify(merged));
+            SMINDY.toast("นำเข้าข้อมูลแล้ว"); render();
+          } catch (err) { SMINDY.toast("ไฟล์ไม่ถูกต้อง ลองตรวจสอบอีกครั้ง"); }
+        };
+        reader.readAsText(file);
+      });
+      render();
+    })();
+  </script>
+</body>
+</html>

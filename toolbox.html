@@ -1,145 +1,252 @@
 <!DOCTYPE html>
 <html lang="th">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>กล่องเครื่องมือผ่อนคลาย – SMINDY</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-  :root { --bg:#EAF1FA; --ink:#1F2A44; --soft:#5B6784; --card:#FFFFFF; --accent:#2A9D8F; --help:#B8442F; --line:#CBD7E8; }
-  * { box-sizing: border-box; }
-  body { margin:0; font-family:"Prompt","Noto Sans Thai","Leelawadee UI",Tahoma,sans-serif; background:var(--bg); color:var(--ink); line-height:1.7; }
-  a { color:inherit; }
-  :focus-visible { outline:3px solid var(--accent); outline-offset:3px; border-radius:6px; }
-
-  .helpbar { background:var(--ink); color:#fff; padding:10px 16px; display:flex; flex-wrap:wrap; gap:6px 16px; justify-content:space-between; align-items:center; font-size:.95rem; }
-  .helpbar a { color:#fff; font-weight:600; }
-  .logo { font-weight:600; text-decoration:none; }
-
-  main { max-width:720px; margin:0 auto; padding:40px 20px 24px; }
-  .back { display:inline-block; margin-bottom:16px; color:var(--soft); }
-  h1 { font-size:clamp(1.8rem,6vw,2.6rem); line-height:1.3; margin:0 0 8px; font-weight:600; }
-  .lead { color:var(--soft); margin:0 0 32px; }
-
-  .tool { background:var(--card); border:1px solid var(--line); border-radius:24px; padding:28px 20px; margin-bottom:24px; }
-  .tool h2 { margin:0 0 6px; font-size:1.35rem; font-weight:500; }
-  .tool p.d { margin:0 0 20px; color:var(--soft); }
-
-  .btn { font:inherit; font-weight:500; background:var(--accent); color:#fff; border:0; border-radius:999px; padding:10px 28px; cursor:pointer; }
-  .btn:hover { background:#23857A; }
-  .btn.alt { background:none; color:var(--ink); border:1px solid var(--line); }
-
-  .stage { display:flex; flex-direction:column; align-items:center; gap:16px; padding:12px 0 4px; }
-  .ring { width:200px; height:200px; display:flex; align-items:center; justify-content:center; }
-  #orb { width:110px; height:110px; border-radius:50%; background:#BFE6E0; border:3px solid var(--accent); transform:scale(1); }
-  #label { font-size:1.3rem; min-height:2em; text-align:center; }
-  .note { font-size:.88rem; color:var(--soft); text-align:center; margin-top:12px; }
-
-  #gbox { background:#F3F8F7; border-left:5px solid var(--accent); border-radius:16px; padding:16px 18px; min-height:5.5em; }
-  #gnum { font-size:2rem; font-weight:600; color:var(--accent); line-height:1.2; }
-  #gtxt { margin:4px 0 0; }
-  #gtxt a { color:var(--help); font-weight:600; }
-  .row { display:flex; gap:10px; margin-top:16px; flex-wrap:wrap; }
-
-  footer { max-width:720px; margin:0 auto; padding:8px 20px 56px; color:var(--soft); font-size:.9rem; }
-  @media (prefers-reduced-motion: reduce) { #orb { transition:none !important; } }
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>กล่องเครื่องมือผ่อนคลาย – SMINDY</title>
+  <meta name="description" content="เครื่องมือผ่อนคลายของ SMINDY หายใจ กราวด์ดิ้ง เขียนโน้ต และสถานที่ปลอดภัยในจินตนาการ">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css">
 </head>
 <body>
+  <header class="topbar">
+    <a class="brand" href="index.html" aria-label="SMINDY หน้าแรก">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.6-9.5-9C.7 8.9 2.7 5 6.4 5c2.2 0 3.7 1.2 4.6 2.6h2C14 6.2 15.5 5 17.7 5c3.7 0 5.7 3.9 3.9 7-2.5 4.4-9.6 9-9.6 9Z" fill="none" stroke="white" stroke-width="1.8" stroke-linejoin="round"/></svg></span>
+      SMINDY
+    </a>
+    <nav class="nav" aria-label="เมนูหลัก">
+      <a href="index.html">เช็กใจ</a>
+      <a href="dashboard.html">ประวัติ</a>
+      <a href="toolbox.html" aria-current="page">เครื่องมือ</a>
+      <a href="help.html">ขอความช่วยเหลือ</a>
+    </nav>
+    <span class="hotline">ต้องการคุยตอนนี้? โทร <a href="tel:1323">1323</a> ฟรี 24 ชม.</span>
+  </header>
 
-<div class="helpbar">
-  <a class="logo" href="index.html">SMINDY</a>
-  <span>ต้องการคุยตอนนี้? โทร <a href="tel:1323">1323</a> ฟรี ตลอด 24 ชั่วโมง</span>
-</div>
+  <main class="shell">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">Feel-better toolbox</p>
+        <h1>กล่องเครื่องมือผ่อนคลาย</h1>
+        <p class="lead">เลือกเครื่องมือที่เหมาะกับตอนนี้ ไม่ต้องทำให้ครบทุกอย่าง แค่เริ่มจากอันที่เบาที่สุดสำหรับเธอ</p>
+      </div>
+      <div class="actions">
+        <a class="button" href="#breath">เริ่มหายใจช้า ๆ</a>
+        <a class="button secondary" href="help.html">ต้องการคุยกับใคร</a>
+      </div>
+    </section>
 
-<main>
-  <a class="back" href="index.html">← กลับหน้าแรก</a>
-  <h1>กล่องเครื่องมือผ่อนคลาย</h1>
-  <p class="lead">สองวิธีง่าย ๆ ที่ช่วยให้ใจสงบลงได้ ลองดูว่าแบบไหนเหมาะกับเธอ</p>
+    <section class="tool-tabs" aria-label="เลือกเครื่องมือ">
+      <button class="chip" type="button" data-target="breath" aria-pressed="true">หายใจ</button>
+      <button class="chip" type="button" data-target="ground" aria-pressed="false">5-4-3-2-1</button>
+      <button class="chip" type="button" data-target="journal" aria-pressed="false">เขียนโน้ต</button>
+      <button class="chip" type="button" data-target="safe" aria-pressed="false">สถานที่ปลอดภัย</button>
+    </section>
 
-  <section class="tool" aria-labelledby="t1">
-    <h2 id="t1">หายใจช้า ๆ</h2>
-    <p class="d">หายใจเข้า 4 วินาที แล้วหายใจออกช้า ๆ 6 วินาที ทำซ้ำสัก 1 นาที</p>
-    <div class="stage">
-      <div class="ring"><div id="orb"></div></div>
-      <div id="label" role="status" aria-live="polite">กด “เริ่ม” แล้วหายใจตามวงกลม</div>
-      <button class="btn" id="bbtn" type="button">เริ่ม</button>
+    <div class="content" style="margin-top:16px">
+      <section class="tool-card" id="breath" aria-labelledby="breathTitle">
+        <div class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21a9 9 0 1 1 0-18 9 9 0 0 1 0 18Zm-4-10h.01M16 11h.01M9 15.5c1.8 1.6 4.2 1.6 6 0" fill="none" stroke="#0064E6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <p class="eyebrow">Breathing</p>
+        <h2 id="breathTitle">หายใจช้า ๆ</h2>
+        <p class="muted">เลือกจังหวะที่เหมาะกับตัวเอง แล้วหายใจตามวงกลม ถ้ารู้สึกเวียนหัวให้หยุดทันที</p>
+
+        <div class="inline-actions" role="group" aria-label="เลือกรูปแบบการหายใจ">
+          <button class="chip breath-mode" type="button" data-mode="relax" aria-pressed="true">ผ่อนคลาย 4–6</button>
+          <button class="chip breath-mode" type="button" data-mode="box" aria-pressed="false">โฟกัส 4–4–4–4</button>
+          <button class="chip breath-mode" type="button" data-mode="sleep" aria-pressed="false">ก่อนนอน 4–8</button>
+        </div>
+
+        <div class="breath-stage" style="margin-top:16px">
+          <div class="orb-wrap">
+            <div class="orb" id="orb"></div>
+            <div class="breath-count" id="breathCount"></div>
+          </div>
+          <div class="orb-label" id="breathLabel" role="status" aria-live="polite">กด “เริ่ม” แล้วหายใจตามวงกลม</div>
+          <button class="button" id="breathBtn" type="button">เริ่ม</button>
+        </div>
+      </section>
+
+      <section class="tool-card mint" id="ground" aria-labelledby="groundTitle">
+        <div class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16M7 4v16M12 4v16M17 4v16" fill="none" stroke="#0F8F81" stroke-width="1.6" stroke-linecap="round"/></svg></div>
+        <p class="eyebrow">Grounding</p>
+        <h2 id="groundTitle">เช็กรอบตัว 5-4-3-2-1</h2>
+        <p class="muted">พาใจกลับมาอยู่กับตอนนี้ โดยใช้ประสาทสัมผัสทีละขั้น</p>
+        <div class="progress" aria-label="ความคืบหน้า"><span id="groundProgress" style="width:0%"></span></div>
+        <div id="groundStep" class="step-item active" style="margin-top:14px" aria-live="polite">
+          <div class="step-num" id="groundNum">5</div>
+          <div><strong id="groundText">บอกชื่อ 5 สิ่งที่เธอมองเห็นรอบตัว</strong><p class="muted small" style="margin:4px 0 0">พูดในใจหรือพูดออกเสียงก็ได้</p></div>
+        </div>
+        <div class="inline-actions">
+          <button class="button" id="groundNext" type="button">ถัดไป</button>
+          <button class="button secondary" id="groundReset" type="button">เริ่มใหม่</button>
+        </div>
+      </section>
+
+      <section class="tool-card sun" id="journal" aria-labelledby="journalTitle">
+        <div class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3h9l5 5v13H6V3Zm8 0v6h6M9 12h7M9 16h5" fill="none" stroke="#A66A00" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <p class="eyebrow">One-minute note</p>
+        <h2 id="journalTitle">เขียนโน้ตหนึ่งนาที</h2>
+        <p class="muted">ไม่ต้องเขียนให้สวยหรือถูกต้อง แค่ช่วยให้ใจระบายออกมาสักหน่อย</p>
+        <div class="inline-actions" role="group" aria-label="คำถามช่วยให้เริ่มเขียน">
+          <button class="chip prompt" type="button">ตอนนี้ฉันรู้สึก…</button>
+          <button class="chip prompt" type="button">สิ่งที่ฉันอยากได้แค่คือ…</button>
+          <button class="chip prompt" type="button">ถ้าวันพรุ่งนี้เบาขึ้น ฉันจะ…</button>
+        </div>
+        <label class="field" for="journalText"><span class="small"><strong>โน้ตของเธอ</strong></span></label>
+        <textarea id="journalText" maxlength="500" placeholder="เริ่มจากคำสั้น ๆ ก็ได้ เช่น วันนี้ฉันรู้สึก…"></textarea>
+        <div class="inline-actions">
+          <button class="button" id="journalSave" type="button">บันทึกโน้ต</button>
+          <button class="button secondary" id="journalClear" type="button">ล้าง</button>
+        </div>
+        <div id="journalList" style="display:grid;gap:10px;margin-top:14px" aria-live="polite"></div>
+      </section>
+
+      <section class="tool-card warn" id="safe" aria-labelledby="safeTitle">
+        <div class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v9H4v-9Zm5 9v-6h6v6" fill="none" stroke="#B8442F" stroke-width="1.8" stroke-linejoin="round"/></svg></div>
+        <p class="eyebrow">Safe place</p>
+        <h2 id="safeTitle">สถานที่ปลอดภัยในจินตนาการ</h2>
+        <p class="muted">นึกภาพที่ที่เธอรู้สึกสงบที่สุด แล้วใช้เวลาสองสามนาทีอยู่กับภาพนั้น</p>
+        <div class="safe-scene" aria-label="ฉากภูเขา พระอาทิตย์ และทุ่งหญ้าสีนุ่มนวล">
+          <div class="sun"></div><div class="hill-a"></div><div class="hill-b"></div>
+          <div class="safe-caption"><strong id="safeText">หลับตา แล้วเลือกรายละเอียดเล็ก ๆ ในภาพของเธอ สี แสง เสียง หรือกลิ่น</strong></div>
+        </div>
+        <div class="inline-actions" style="margin-top:12px">
+          <button class="button" id="soundBtn" type="button">ฟังเสียงคลื่นนุ่ม ๆ 30 วินาที</button>
+          <button class="button secondary" id="safeNext" type="button">เปลี่ยนประโยคนำ</button>
+        </div>
+      </section>
+
+      <div class="helpbar-simple">
+        <span>ถ้าความรู้สึกไม่ดีลุกลามหรืออยู่ในอันตราย โทร <a href="tel:1323">1323</a> หรือ <a href="tel:1669">1669</a> ทันที</span>
+        <a href="help.html">ดูช่องทางช่วยเหลือทั้งหมด</a>
+      </div>
     </div>
-    <p class="note">ถ้ารู้สึกเวียนหัว ให้หยุดและหายใจตามปกติ</p>
-  </section>
+  </main>
 
-  <section class="tool" aria-labelledby="t2">
-    <h2 id="t2">เช็กรอบตัว 5-4-3-2-1</h2>
-    <p class="d">เมื่อใจวุ่นวายหรือกังวลมาก การโฟกัสสิ่งรอบตัวช่วยให้เรากลับมาอยู่กับตอนนี้ได้</p>
-    <div id="gbox" aria-live="polite">
-      <div id="gnum">&nbsp;</div>
-      <p id="gtxt">กด “เริ่ม” เพื่อทำไปทีละข้อ</p>
-    </div>
-    <div class="row">
-      <button class="btn" id="gnext" type="button">เริ่ม</button>
-      <button class="btn alt" id="greset" type="button" hidden>เริ่มใหม่</button>
-    </div>
-  </section>
-</main>
+  <footer>
+    เครื่องมือเหล่านี้ช่วยผ่อนคลายเบื้องต้น แต่ไม่แทนการพบผู้เชี่ยวชาญหรือบริการฉุกเฉิน
+  </footer>
 
-<footer>
-  SMINDY ไม่ใช่แพทย์หรือบริการฉุกเฉิน หากอยู่ในอันตรายทันที โทร <a href="tel:1669">1669</a> หรือไปโรงพยาบาลที่ใกล้ที่สุด
-</footer>
+  <script src="assets/smindi.js"></script>
+  <script>
+    (function () {
+      var tabs = document.querySelectorAll(".tool-tabs [data-target]");
+      tabs.forEach(function (tab) {
+        tab.addEventListener("click", function () {
+          tabs.forEach(function (t) { t.setAttribute("aria-pressed", t === tab ? "true" : "false"); });
+          var target = document.getElementById(tab.dataset.target);
+          if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+      });
 
-<script>
-  // ---- Breathing ----
-  var orb = document.getElementById("orb");
-  var label = document.getElementById("label");
-  var bbtn = document.getElementById("bbtn");
-  var running = false, timer = null;
+      // Breathing modes
+      var modes = {
+        relax: [{ name: "หายใจเข้า", secs: 4, cls: "in" }, { name: "หายใจออกช้า ๆ", secs: 6, cls: "out" }],
+        box: [{ name: "หายใจเข้า", secs: 4, cls: "in" }, { name: "กลั้นลมหายใจ", secs: 4, cls: "hold" }, { name: "หายใจออก", secs: 4, cls: "out" }, { name: "กลั้นลมหายใจ", secs: 4, cls: "hold" }],
+        sleep: [{ name: "หายใจเข้าเบา ๆ", secs: 4, cls: "in" }, { name: "ปล่อยลมหายใจยาว ๆ", secs: 8, cls: "out" }]
+      };
+      var mode = "relax", running = false, timer = null, countTimer = null, phaseIndex = 0;
+      var orb = document.getElementById("orb"), breathLabel = document.getElementById("breathLabel"), breathCount = document.getElementById("breathCount"), breathBtn = document.getElementById("breathBtn");
+      function stopBreath(message) {
+        running = false; clearTimeout(timer); clearInterval(countTimer); breathCount.textContent = "";
+        orb.className = "orb"; breathLabel.textContent = message || "เก่งมาก กด “เริ่ม” อีกครั้งได้ทุกเมื่อ"; breathBtn.textContent = "เริ่ม";
+      }
+      function startPhase() {
+        if (!running) return;
+        var step = modes[mode][phaseIndex % modes[mode].length];
+        breathLabel.textContent = step.name + "…";
+        orb.className = "orb " + step.cls;
+        var left = step.secs;
+        breathCount.textContent = left;
+        clearInterval(countTimer);
+        countTimer = setInterval(function () { left--; breathCount.textContent = left > 0 ? left : ""; if (left <= 0) clearInterval(countTimer); }, 1000);
+        phaseIndex++;
+        timer = setTimeout(startPhase, step.secs * 1000);
+      }
+      breathBtn.addEventListener("click", function () {
+        if (running) { stopBreath(); return; }
+        running = true; phaseIndex = 0; breathBtn.textContent = "หยุด"; startPhase();
+      });
+      document.querySelectorAll(".breath-mode").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          mode = btn.dataset.mode;
+          document.querySelectorAll(".breath-mode").forEach(function (b) { b.setAttribute("aria-pressed", b === btn ? "true" : "false"); });
+          if (running) { phaseIndex = 0; startPhase(); }
+        });
+      });
 
-  function phase(inhale) {
-    var secs = inhale ? 4 : 6;
-    label.textContent = inhale ? "หายใจเข้า…" : "หายใจออกช้า ๆ…";
-    orb.style.transition = "transform " + secs + "s ease-in-out";
-    orb.style.transform = inhale ? "scale(1.7)" : "scale(1)";
-    timer = setTimeout(function () { if (running) phase(!inhale); }, secs * 1000);
-  }
-  function stopBreath() {
-    running = false; clearTimeout(timer);
-    orb.style.transition = "transform .6s ease"; orb.style.transform = "scale(1)";
-    label.textContent = "เก่งมาก กด “เริ่ม” อีกครั้งได้ทุกเมื่อ";
-    bbtn.textContent = "เริ่ม";
-  }
-  bbtn.addEventListener("click", function () {
-    if (running) { stopBreath(); return; }
-    running = true; bbtn.textContent = "หยุด"; phase(true);
-  });
+      // Grounding
+      var steps = [
+        [5, "บอกชื่อ 5 สิ่งที่เธอมองเห็นรอบตัว", "มองหาสี รูปทรง หรือของที่อยู่ใกล้ ๆ"],
+        [4, "บอก 4 สิ่งที่เธอสัมผัสได้", "เช่น เก้าอี้ที่นั่ง เสื้อที่ใส่ หรือพื้นใต้เท้า"],
+        [3, "ตั้งใจฟัง แล้วบอก 3 เสียงที่ได้ยิน", "เสียงไกล เสียงใกล้ หรือเสียงในใจก็นับได้"],
+        [2, "บอก 2 กลิ่นที่ได้กลิ่น หรือกลิ่นที่เธอชอบ", "ถ้าไม่มีกลิ่นชัดเจน นึกถึงกลิ่นที่ทำให้สบายใจ"],
+        [1, "บอก 1 รสในปาก หรือรสที่เธอชอบ", "แล้วหายใจเข้าลึก ๆ อีกครั้ง"]
+      ];
+      var gi = 0;
+      var gnum = document.getElementById("groundNum"), gtext = document.getElementById("groundText"), gnext = document.getElementById("groundNext"), greset = document.getElementById("groundReset"), gprog = document.getElementById("groundProgress");
+      function renderGround() {
+        if (gi >= steps.length) {
+          gnum.textContent = "✓"; gtext.textContent = "เสร็จแล้ว! ลองหายใจเข้าลึก ๆ อีกครั้ง ถ้ายังไม่ไหว อย่าอยู่คนเดียวนะ";
+          gprog.style.width = "100%"; gnext.textContent = "ทำอีกครั้ง";
+          return;
+        }
+        gnum.textContent = steps[gi][0]; gtext.textContent = steps[gi][1];
+        gnext.textContent = gi === steps.length - 1 ? "จบ" : "ถัดไป"; gprog.style.width = (gi / steps.length * 100) + "%";
+      }
+      gnext.addEventListener("click", function () { if (gi >= steps.length) gi = 0; else gi++; renderGround(); });
+      greset.addEventListener("click", function () { gi = 0; renderGround(); });
+      renderGround();
 
-  // ---- Grounding 5-4-3-2-1 ----
-  var steps = [
-    [5, "บอกชื่อ 5 สิ่งที่เธอมองเห็นรอบตัว"],
-    [4, "บอก 4 สิ่งที่เธอสัมผัสได้ เช่น เก้าอี้ที่นั่ง หรือเสื้อที่ใส่"],
-    [3, "ตั้งใจฟัง แล้วบอก 3 เสียงที่ได้ยิน"],
-    [2, "บอก 2 กลิ่นที่ได้กลิ่น หรือกลิ่นที่เธอชอบ"],
-    [1, "บอก 1 รสที่รู้สึกในปาก หรือรสที่เธอชอบ"]
-  ];
-  var i = -1;
-  var gnum = document.getElementById("gnum"), gtxt = document.getElementById("gtxt");
-  var gnext = document.getElementById("gnext"), greset = document.getElementById("greset");
+      // Journal
+      var journalText = document.getElementById("journalText"), journalList = document.getElementById("journalList");
+      function getJournal() { try { return JSON.parse(localStorage.getItem("smindy_journal") || "[]"); } catch (e) { return []; } }
+      function renderJournal() {
+        var items = getJournal().slice(-3).reverse();
+        journalList.innerHTML = items.length ? items.map(function (item) {
+          return '<article class="step-item"><div class="step-num">✎</div><div><strong class="small">' + new Date(item.createdAt).toLocaleString("th-TH", { dateStyle: "medium", timeStyle: "short" }) + '</strong><p class="muted small" style="margin:4px 0 0">' + String(item.text).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }) + '</p></div></article>';
+        }).join("") : '<p class="muted small" style="margin:0">ยังไม่มีโน้ตล่าสุด</p>';
+      }
+      document.querySelectorAll(".prompt").forEach(function (btn) { btn.addEventListener("click", function () { journalText.value = btn.textContent + " "; journalText.focus(); }); });
+      document.getElementById("journalSave").addEventListener("click", function () {
+        var text = journalText.value.trim();
+        if (!text) { SMINDY.toast("เขียนโน้ตก่อนนะ"); return; }
+        var items = getJournal(); items.push({ text: text, createdAt: new Date().toISOString() }); localStorage.setItem("smindy_journal", JSON.stringify(items.slice(-30)));
+        journalText.value = ""; renderJournal(); SMINDY.toast("บันทึกโน้ตแล้ว");
+      });
+      document.getElementById("journalClear").addEventListener("click", function () { journalText.value = ""; journalText.focus(); });
+      renderJournal();
 
-  gnext.addEventListener("click", function () {
-    i++;
-    if (i < steps.length) {
-      gnum.textContent = steps[i][0]; gtxt.textContent = steps[i][1];
-      gnext.textContent = i === steps.length - 1 ? "เสร็จแล้ว" : "ถัดไป";
-      greset.hidden = false;
-    } else {
-      gnum.innerHTML = "&nbsp;";
-      gtxt.innerHTML = "เก่งมาก ลองหายใจเข้าลึก ๆ อีกหนึ่งครั้ง ถ้ายังรู้สึกไม่ไหว ลองคุยกับคนที่ไว้ใจ หรือโทร <a href='tel:1323'>1323</a> ได้ตลอด 24 ชั่วโมง";
-      gnext.hidden = true;
-    }
-  });
-  greset.addEventListener("click", function () {
-    i = -1; gnum.innerHTML = "&nbsp;"; gtxt.textContent = "กด “เริ่ม” เพื่อทำไปทีละข้อ";
-    gnext.textContent = "เริ่ม"; gnext.hidden = false; greset.hidden = true;
-  });
-</script>
+      // Safe scene + generated calming sound
+      var prompts = [
+        "หลับตา แล้วเลือกรายละเอียดเล็ก ๆ ในภาพของเธอ สี แสง เสียง หรือกลิ่น",
+        "ถ้าที่นี่มีเสียง เสียงนั้นคือเสียงอะไร ให้มันอยู่กับเธอสักครู่",
+        "ลองจินตนาการว่าที่นี่มีคนที่ทำให้เธอรู้สึกปลอดภัย คนนั้นพูดอะไรกับเธอ",
+        "ถ้าความกังวลคือเมฆ ให้มันผ่านไปบนฟ้า แล้วค่อย ๆ กลับมาที่ลมหายใจ"
+      ];
+      var pi = 0;
+      document.getElementById("safeNext").addEventListener("click", function () { pi = (pi + 1) % prompts.length; document.getElementById("safeText").textContent = prompts[pi]; });
+
+      var audioBtn = document.getElementById("soundBtn"), audioCtx = null, soundTimer = null;
+      function makeNoise(ctx) {
+        var bufferSize = ctx.sampleRate * 2;
+        var buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+        var data = buffer.getChannelData(0);
+        for (var i = 0; i < bufferSize; i++) data[i] = Math.random() * 2 - 1;
+        var noise = ctx.createBufferSource(); noise.buffer = buffer; noise.loop = true;
+        var filter = ctx.createBiquadFilter(); filter.type = "lowpass"; filter.frequency.value = 520; filter.Q.value = .6;
+        var gain = ctx.createGain(); gain.gain.setValueAtTime(.0001, ctx.currentTime); gain.gain.exponentialRampToValueAtTime(.08, ctx.currentTime + 2); gain.gain.exponentialRampToValueAtTime(.0001, ctx.currentTime + 30);
+        noise.connect(filter); filter.connect(gain); gain.connect(ctx.destination); noise.start(); return { source: noise, gain: gain };
+      }
+      audioBtn.addEventListener("click", function () {
+        if (soundTimer) { clearTimeout(soundTimer); try { audioCtx.close(); } catch (e) {} audioCtx = null; soundTimer = null; audioBtn.textContent = "ฟังเสียงคลื่นนุ่ม ๆ 30 วินาที"; return; }
+        var AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContext) { SMINDY.toast("เบราว์เซอร์นี้ไม่รองรับเสียง"); return; }
+        audioCtx = new AudioContext(); var sound = makeNoise(audioCtx); audioBtn.textContent = "กำลังเล่น… แตะเพื่อหยุด";
+        soundTimer = setTimeout(function () { try { sound.source.stop(); audioCtx.close(); } catch (e) {} audioCtx = null; soundTimer = null; audioBtn.textContent = "ฟังเสียงคลื่นนุ่ม ๆ 30 วินาที"; }, 30000);
+      });
+    })();
+  </script>
 </body>
 </html>
